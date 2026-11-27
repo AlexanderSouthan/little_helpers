@@ -6,6 +6,34 @@ from scipy.special import erf
 
 from .array_tools import segment_xy_values
 
+def ion_exchange(c_e, q_m, K, c_0):
+    """
+    Calculate the q_e values of ion exchange with comeptitive Langmuir model
+    assuming a 1:1 exchange.
+
+    Parameters
+    ----------
+    c_e : ndarray
+        The equilibrium concentration of the sorbed ion in the supernatant
+        after sorption.
+    q_m : float
+        The ion exchange capacity of the ion exchanger.
+    K : float
+        The ratio of quilibrium constants of sorbed ion and ion present on the
+        ion exchanger before sorption.
+    c_0 : float
+        The total ion concentration after sorption. This value is equal to the
+        initial concentration of the sorbed ion for a 1:1 exchange.
+
+    Returns
+    -------
+    ndarray
+        The equilibrium concentration of the sorbed ion in the ion exchanger.
+    """
+    c_e = np.asarray(c_e)
+
+    return q_m*K*c_e/(c_0+(K-1)*c_e)
+
 def langmuir_isotherm(c_e, q_m, K_s):
     """
     Calculate the q_e values of a Langmuir isotherm.
