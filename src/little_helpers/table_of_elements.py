@@ -11,6 +11,11 @@ import pandas as pd
 # elements 2021 (IUPAC Technical Report)", Pure and Applied Chemistry 2022,
 # 94 (5), 573-600, doi 10.1515/pac-2019-0603.
 
+# Electronegativity data obtained from:
+# National Center for Biotechnology Information 2026. Electronegativity in the
+# Periodic Table of Elements. Retrieved July 24, 2026 from
+# https://pubchem.ncbi.nlm.nih.gov/periodic-table/electronegativity.
+
 element_names = {'H': 'hydrogen', 'He': 'helium', 'Li': 'lithium',
                  'Be': 'beryllium', 'B': 'boron', 'C': 'carbon',
                  'N': 'nitrogen', 'O': 'oxygen', 'F': 'fluorine', 'Ne': 'neon',
@@ -101,9 +106,32 @@ element_numbers = {'H': 1, 'He': 2, 'Li': 3, 'Be': 4, 'B': 5, 'C': 6, 'N': 7,
                    'Hs': 108, 'Mt': 109, 'Ds': 110, 'Rg': 111, 'Cn': 112,
                    'Nh': 113, 'Fl': 114, 'Mc': 115, 'Lv': 116, 'Ts': 117,
                    'Og': 118}
+element_electronegativities = {
+    'H': 2.2, 'He': np.nan, 'Li': 0.98, 'Be': 1.57, 'B': 2.04, 'C': 2.55,
+    'N': 3.04, 'O': 3.44, 'F': 3.98, 'Ne': np.nan, 'Na': 0.93, 'Mg': 1.31,
+    'Al': 1.61, 'Si': 1.9, 'P': 2.19, 'S': 2.58, 'Cl': 3.16, 'Ar': np.nan,
+    'K': 0.82, 'Ca': 1.0, 'Sc': 1.36, 'Ti': 1.54, 'V': 1.63, 'Cr': 1.66,
+    'Mn': 1.55, 'Fe': 1.83, 'Co': 1.88, 'Ni': 1.91, 'Cu': 1.9, 'Zn': 1.65,
+    'Ga': 1.81, 'Ge': 2.01, 'As': 2.18, 'Se': 2.55, 'Br': 2.96, 'Kr': 3.0,
+    'Rb': 0.82, 'Sr': 0.95, 'Y': 1.22, 'Zr': 1.33, 'Nb': 1.6, 'Mo': 2.16,
+    'Tc': 1.9, 'Ru': 2.2, 'Rh': 2.28, 'Pd': 2.2, 'Ag': 1.93, 'Cd': 1.69,
+    'In': 1.78, 'Sn': 1.96, 'Sb': 2.05, 'Te': 2.1, 'I': 2.66, 'Xe': 2.6,
+    'Cs': 0.79, 'Ba': 0.89, 'La': 1.1, 'Ce': 1.12, 'Pr': 1.13, 'Nd': 1.14,
+    'Pm': np.nan, 'Sm': 1.17, 'Eu': np.nan, 'Gd': 1.2, 'Tb': np.nan,
+    'Dy': 1.22, 'Ho': 1.23, 'Er': 1.24, 'Tm': 1.25, 'Yb': np.nan, 'Lu': 1.27,
+    'Hf': 1.3, 'Ta': 1.5, 'W': 2.36, 'Re': 1.9, 'Os': 2.2, 'Ir': 2.2,
+    'Pt': 2.28, 'Au': 2.54, 'Hg': 2.0, 'Tl': 1.62, 'Pb': 2.33, 'Bi': 2.02,
+    'Po': 2.0, 'At': 2.2, 'Rn': np.nan, 'Fr': 0.7, 'Ra': 0.9, 'Ac': 1.1,
+    'Th': 1.3, 'Pa': 1.5, 'U': 1.38, 'Np': 1.36, 'Pu': 1.28, 'Am': 1.3,
+    'Cm': 1.3, 'Bk': 1.3, 'Cf': 1.3, 'Es': 1.3, 'Fm': 1.3, 'Md': 1.3,
+    'No': 1.3, 'Lr': 1.3, 'Rf': np.nan, 'Db': np.nan, 'Sg': np.nan,
+    'Bh': np.nan, 'Hs': np.nan, 'Mt': np.nan, 'Ds': np.nan, 'Rg': np.nan,
+    'Cn': np.nan, 'Nh': np.nan, 'Fl': np.nan, 'Mc': np.nan, 'Lv': np.nan,
+    'Ts': np.nan, 'Og': np.nan}
 
 table_of_elements = pd.DataFrame(
     [], index=pd.Index(element_names.keys(), name='symbol'))
 table_of_elements['atomic number'] = pd.Series(element_numbers)
 table_of_elements['name'] = pd.Series(element_names)
 table_of_elements['atomic weight'] = pd.Series(element_weights)
+table_of_elements['electronegativity'] = pd.Series(element_electronegativities)
